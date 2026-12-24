@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StegoVault — hide AES-256-GCM encrypted messages inside the pixels of an image, entirely client-side.">
+  <title>StegoVault — Encrypted Steganography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <span class="iso iso-1"></span>
+  <span class="iso iso-2"></span>
+  <span class="iso iso-3"></span>
+  <div class="grid-floor"></div>
+</div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <span class="brand-name">StegoVault</span>
+    <span class="engine-badge" id="engine-badge">v3 · loading…</span>
+  </div>
+  <p class="tagline">AES-256-GCM inside the pixels of an image.</p>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">Stego<em>Vault</em></h1>
+      <p class="hero-sub">
+        Encrypt a message with a passphrase, then hide it in the least-significant bits of an image.
+        Accepts PNG, JPG, JFIF, WEBP, GIF, BMP, AVIF, or clipboard screenshots — export is always lossless PNG.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">AES-256-GCM</span>
+        <span class="badge">PBKDF2-SHA256 · 200k</span>
+        <span class="badge">LSB Steganography</span>
+        <span class="badge">Dual-copy payload</span>
+        <span class="badge">Works offline (file://)</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="cube3d">
+        <div class="cube-face front">AES-GCM</div>
+        <div class="cube-face back">PBKDF2</div>
+        <div class="cube-face right">LSB</div>
+        <div class="cube-face left">PNG</div>
+        <div class="cube-face top">200K</div>
+        <div class="cube-face bottom">LOCAL</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout">
+    <strong>⚠ Sharing note — WhatsApp &amp; messaging apps</strong>
+    <p>
+      StegoVault hides data in the least-significant bits of pixels. <b>Photo compression destroys those bits.</b>
+      If you send the stego PNG through WhatsApp/Telegram as a <b>photo</b>, it gets recompressed to JPEG and the payload is erased.
+      Always use <b>“Send as document”</b> (or put the PNG in a ZIP first). Screenshots of the stego PNG also destroy the payload.
+    </p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab is-active" role="tab" id="tab-hide" aria-selected="true" aria-controls="panel-hide" data-tab="hide">Hide message</button>
+    <button class="tab" role="tab" id="tab-extract" aria-selected="false" aria-controls="panel-extract" data-tab="extract">Extract message</button>
+  </div>
+
+  <section class="panel is-active" id="panel-hide" role="tabpanel" aria-labelledby="tab-hide">
+    <div class="panel-grid">
+
+      <div class="card">
+        <h2>1 · Cover image</h2>
+        <label class="file-drop" id="hide-drop">
+          <input type="file" id="hide-file">
+          <span class="file-drop-icon">⬆</span>
+          <span class="file-drop-text">Choose any image</span>
+          <span class="file-drop-hint">Screenshot · PNG · JPG · JFIF · WEBP · AVIF · GIF · BMP · or drag &amp; drop</span>
+        </label>
+        <button type="button" class="btn btn-ghost paste-btn" id="btn-paste-hide">📋 Paste screenshot (Ctrl+V)</button>
+        <div class="preview-wrap" id="hide-preview-wrap" hidden>
+          <canvas id="hide-preview" class="preview-canvas"></canvas>
+          <div class="preview-meta" id="hide-meta"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 · Message</h2>
+        <textarea id="hide-message" class="input" rows="4" placeholder="Type your secret message…"></textarea>
+        <label class="field">
+          <span class="field-label">Passphrase</span>
+          <input type="password" id="hide-pass" class="input" autocomplete="new-password" placeholder="At least 8 characters">
+        </label>
+        <div class="strength" id="hide-strength" aria-live="polite">
+          <div class="strength-bar"><div class="strength-fill" data-level="0"></div></div>
+          <div class="strength-text">Enter a passphrase</div>
+        </div>
+        <div class="capacity" id="hide-capacity">Select an image to see capacity.</div>
+        <label class="checkbox">
+          <input type="checkbox" id="hide-autoclear" checked>
+          <span>Clear message and passphrase after hiding</span>
+        </label>
+        <button class="btn btn-primary" id="btn-embed">Encrypt &amp; hide in image</button>
+        <div class="status" id="hide-status" role="status" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel" id="panel-extract" role="tabpanel" aria-labelledby="tab-extract" hidden>
+    <div class="panel-grid">
+
+      <div class="card">
+        <h2>1 · Stego image</h2>
+        <label class="file-drop" id="extract-drop">
+          <input type="file" id="extract-file">
+          <span class="file-drop-icon">⬆</span>
+          <span class="file-drop-text">Choose the stego PNG</span>
+          <span class="file-drop-hint">The exact PNG you exported — or drag &amp; drop / paste</span>
+        </label>
+        <button type="button" class="btn btn-ghost paste-btn" id="btn-paste-extract">📋 Paste screenshot (Ctrl+V)</button>
+        <div class="preview-wrap" id="extract-preview-wrap" hidden>
+          <canvas id="extract-preview" class="preview-canvas"></canvas>
+          <div class="preview-meta" id="extract-meta"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 · Passphrase</h2>
+        <label class="field">
+          <span class="field-label">Passphrase</span>
+          <input type="password" id="extract-pass" class="input" autocomplete="off" placeholder="The same passphrase you used to hide">
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="extract-autoclear" checked>
+          <span>Clear passphrase after extraction</span>
+        </label>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btn-verify" type="button">Verify payload</button>
+          <button class="btn btn-primary" id="btn-extract" type="button">Decrypt &amp; extract</button>
+        </div>
+        <div class="status" id="extract-status" role="status" aria-live="polite"></div>
+        <div class="result" id="extract-result" hidden>
+          <div class="result-label">Recovered message</div>
+          <pre class="result-text" id="extract-text"></pre>
+          <button class="btn btn-ghost" id="btn-copy">Copy message</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="info">
+    <h3>How it works</h3>
+    <ol class="steps">
+      <li><strong>Key derivation.</strong> Passphrase stretched with PBKDF2-SHA256 (<strong>200,000 iterations</strong>, stored in the header) using a random 16-byte salt.</li>
+      <li><strong>Encryption.</strong> AES-GCM-256 with a random 12-byte IV and fixed associated data.</li>
+      <li><strong>Header packing.</strong> A 41-byte header — magic, version, iterations, salt, IV, ciphertext length — is prepended.</li>
+      <li><strong>LSB embedding.</strong> Every payload bit replaces the least-significant bit of a red, green, or blue channel, MSB-first, skipping alpha.</li>
+      <li><strong>Redundancy.</strong> When capacity allows, the full payload is embedded <strong>twice</strong> (bit 0 and midpoint) for partial-corruption recovery.</li>
+      <li><strong>Verification.</strong> After embedding, the canvas is re-read and verified before download is offered.</li>
+      <li><strong>Offline support.</strong> Works when double-clicking <code>index.html</code> from <code>file://</code>: automatically uses WebCrypto when allowed, otherwise built-in pure-JS PBKDF2 + AES-256-GCM.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>Pradheepa M</strong> · B.Sc. Computer Science with Cybersecurity · InternCircle Fullstack Web Development — Project 03</p>
+  <p class="small">All cryptography runs locally in your browser. Nothing is uploaded anywhere.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Plain script (no type="module") so it runs when opened via file:// -->
+<script src="app.js" defer></script>
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!window.__STEGOVAULT_READY__) {
+        var box = document.createElement('div');
+        box.className = 'callout';
+        box.style.margin = '16px 24px';
+        box.innerHTML =
+          '<strong>⚠ app.js did not load</strong>' +
+          '<p>Make sure <code>index.html</code>, <code>style.css</code> and <code>app.js</code> are in the <b>same folder</b>, ' +
+          'and that the script is named <code>app.js</code> (not <code>app.js.txt</code>). Open DevTools (F12 → Console) for details.</p>';
+        var main = document.querySelector('main');
+        if (main) main.prepend(box);
+      }
+    }, 1200);
+  });
+</script>
+</body>
+</html>
