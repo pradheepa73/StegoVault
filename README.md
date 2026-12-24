@@ -10,7 +10,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=GitHub%20Pages&logoColor=white)](https://pages.github.com/)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-8b5cf6?style=for-the-badge)](https://pradheepa73.github.io/Interncircle-03-StegoVault/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-8b5cf6?style=for-the-badge)](https://pradheepa73.github.io/StegoVault/)
 [![License](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge)](LICENSE)
 [![Accessibility](https://img.shields.io/badge/WCAG-AA_Compliant-22d3ee?style=for-the-badge)](https://www.w3.org/WAI/WCAG2AA-Conformance)
 
@@ -39,7 +39,7 @@
 
 ## Overview
 
-**StegoVault** is an interactive steganography and cryptography tool built as **InternCircle Fullstack Web Development — Project 03**.
+**StegoVault** is an interactive steganography and cryptography tool built as an **InternCircle Fullstack Web Development portfolio project**.
 
 Unlike standard encryption tools that leave ciphertext visible, StegoVault hides both the **content** and the **existence** of a message inside the RGB pixels of an ordinary image:
 
@@ -57,7 +57,7 @@ All processing runs locally in your browser — **no server, no uploads, no tele
 
 ## Live Demo
 
-> **https://pradheepa73.github.io/Interncircle-03-StegoVault/**
+> **https://pradheepa73.github.io/StegoVault/**
 
 Hosted on **GitHub Pages**. Works both over HTTPS and when opened locally from disk (`file://`).
 
@@ -209,7 +209,7 @@ Dual copy available    = floor(Total usable channels / 2 / 8) × 8 >= payloadBit
 ## Project Structure
 
 ```text
-Interncircle-03-StegoVault/
+StegoVault/
 ├── index.html      # Page structure, Hide/Extract tabs, loader guard
 ├── style.css       # 3D hero cube, ambient scene, glassmorphism, responsive rules
 ├── app.js          # Crypto engine (WebCrypto + pure-JS), LSB codec, image pipeline
@@ -225,8 +225,8 @@ Interncircle-03-StegoVault/
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/pradheepa73/Interncircle-03-StegoVault.git
-cd Interncircle-03-StegoVault
+git clone https://github.com/pradheepa73/StegoVault.git
+cd StegoVault
 
 # 2. Open index.html in a browser
 # Option A: double-click index.html (works via file:// with pure-JS crypto)
@@ -328,7 +328,7 @@ Older browsers without `backdrop-filter` or 3D transforms still receive a fully 
 
 **Pradheepa M**  
 B.Sc. Computer Science with Cybersecurity  
-InternCircle Fullstack Web Development — Project 03
+InternCircle Fullstack Web Development — Portfolio Project
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pradheepa-m-051728372)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/pradheepa73)
@@ -347,3 +347,5 @@ Open source under the [MIT License](LICENSE).
 **If you found this useful, consider giving it a star!**
 
 </div>
+```
+
